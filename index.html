@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f6f2">
+  <title>CAPY FOCUS — уютный помощник учителя</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="botanical botanical-left-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="botanical botanical-right-hero" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="botanical botanical-left-low" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="botanical botanical-right-low" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="CAPY FOCUS — на главную">
+      <span class="brand-mark">CF</span>
+      <span><b>CAPY FOCUS</b><small>Уютный помощник учителя</small></span>
+    </a>
+    <div class="header-date" id="liveDate" aria-live="polite"></div>
+    <div class="header-actions">
+      <span class="streak" id="streakLabel">🌱 Начни свой ритм сегодня</span>
+      <button class="profile-button" id="profileButton" type="button" aria-label="Открыть профиль"><span id="avatarInitial">К</span></button>
+    </div>
+  </header>
+
+  <main id="top" class="app-shell">
+    <section class="hero card" aria-labelledby="greeting">
+      <div class="hero-copy">
+        <p class="eyebrow" id="selectedDateLabel">Сегодня</p>
+        <h1 id="greeting">Привет 👋</h1>
+        <p class="hero-note">Маленькие шаги <span>→</span> большие дела</p>
+        <div class="mood-wrap">
+          <span class="field-label">Как ты сегодня?</span>
+          <div class="moods" id="moodButtons">
+            <button type="button" data-mood="tired" aria-label="Нет сил" title="Нет сил">😴</button>
+            <button type="button" data-mood="chaos" aria-label="Хаос" title="Хаос">😵</button>
+            <button type="button" data-mood="normal" aria-label="Нормально" title="Нормально">🙂</button>
+            <button type="button" data-mood="active" aria-label="Я в деле" title="Я в деле">🔥</button>
+          </div>
+          <p class="mood-message" id="moodMessage">Выбери настроение — Капи подстроится под твой день.</p>
+        </div>
+      </div>
+      <img class="hero-capy" id="heroCapy" src="assets/capy/capy-peek.png" alt="Капи выглядывает и поддерживает вас">
+    </section>
+
+    <div class="dashboard-grid">
+      <div class="main-column">
+        <section class="card tasks-card" aria-labelledby="tasksTitle">
+          <div class="card-heading">
+            <div><p class="eyebrow">План дня</p><h2 id="tasksTitle">Мои задачи</h2><p>Что важно сделать сегодня?</p></div>
+            <button class="button primary" id="showTaskForm" type="button">+ Добавить задачу</button>
+          </div>
+          <form class="task-form hidden" id="taskForm">
+            <label>Название задачи<input id="taskText" maxlength="120" required placeholder="Например: подготовить урок для 5 класса"></label>
+            <label>Дата<input id="taskDate" type="date" required></label>
+            <label>Приоритет<select id="taskPriority"><option value="low">Низкий</option><option value="medium" selected>Средний</option><option value="high">Высокий</option></select></label>
+            <div class="form-actions"><button class="button ghost" id="cancelTask" type="button">Отмена</button><button class="button primary" type="submit">Добавить</button></div>
+          </form>
+          <div class="task-toolbar">
+            <div class="segmented" id="taskFilters"><button class="active" data-filter="all" type="button">Все</button><button data-filter="active" type="button">Активные</button><button data-filter="completed" type="button">Готово</button></div>
+            <span id="taskCount">0 из 0 выполнено</span>
+          </div>
+          <div class="task-list" id="taskList"></div>
+        </section>
+
+        <section class="card focus-card" id="focusCard" aria-labelledby="focusTitle">
+          <div class="focus-setup" id="focusSetup">
+            <div class="card-heading"><div><p class="eyebrow">Тихий режим</p><h2 id="focusTitle">Фокус</h2><p>Одна задача. Немного времени. Никакой спешки.</p></div><img src="assets/capy/capy-working.png" alt="Капи готов работать"></div>
+            <label>На чём фокусируемся?<select id="focusTask"></select></label>
+            <label class="hidden" id="customTaskWrap">Своя задача<input id="customTask" maxlength="120" placeholder="Напиши, чему уделим внимание"></label>
+            <div class="duration-options" id="durationOptions">
+              <button type="button" data-minutes="10"><b>10 минут</b><small>Быстрый старт</small></button>
+              <button class="active" type="button" data-minutes="25"><b>25 минут</b><small>Фокус</small></button>
+              <button type="button" data-minutes="45"><b>45 минут</b><small>Глубокая работа</small></button>
+              <button type="button" data-minutes="custom"><b>Другое</b><small>Своё время</small></button>
+            </div>
+            <label class="custom-duration hidden" id="customDurationWrap">Минуты<input id="customDuration" type="number" min="1" max="180" value="15"></label>
+            <button class="button primary focus-start" id="startFocus" type="button">Начать фокус</button>
+          </div>
+          <div class="focus-running hidden" id="focusRunning">
+            <img src="assets/capy/capy-working.png" alt="Капи сосредоточенно работает">
+            <p class="eyebrow">Сейчас в фокусе</p><h2 id="runningTask">Задача</h2>
+            <div class="timer" id="timer">25:00</div>
+            <div class="progress-track"><span id="focusProgress"></span></div>
+            <div class="timer-actions"><button class="button secondary" id="pauseFocus" type="button">Пауза</button><button class="button ghost" id="finishFocus" type="button">Завершить раньше</button></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-column">
+        <section class="card calendar-card" aria-labelledby="calendarTitle">
+          <div class="calendar-head"><button class="icon-button" id="prevMonth" aria-label="Предыдущий месяц">←</button><h2 id="calendarTitle">Август 2026</h2><button class="icon-button" id="nextMonth" aria-label="Следующий месяц">→</button></div>
+          <button class="today-link" id="goToday" type="button">Сегодня</button>
+          <div class="weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </section>
+
+        <section class="card stats-card" aria-labelledby="statsTitle">
+          <div><p class="eyebrow">Результат дня</p><h2 id="statsTitle">Сегодня в фокусе</h2></div>
+          <div class="stats-content"><div class="progress-ring" id="efficiencyRing"><span id="efficiencyValue">0%</span></div><div class="metrics"><p><b id="completedMetric">0 / 0</b><span>выполнено задач</span></p><p><b id="focusMetric">0 мин</b><span>в фокусе</span></p></div></div>
+          <p class="efficiency-message" id="efficiencyMessage">Спокойный старт. День ещё можно собрать.</p>
+        </section>
+
+        <section class="card thought-card" aria-labelledby="thoughtTitle">
+          <div class="thought-title"><div><p class="eyebrow">Заметка себе</p><h2 id="thoughtTitle">О чём я сегодня думаю?</h2></div><img src="assets/capy/capy-thinking.png" alt="Задумчивый Капи"></div>
+          <label class="sr-only" for="thought">Мысль дня</label><textarea id="thought" rows="4" maxlength="500" placeholder="Запиши одну мысль, которую хочется оставить здесь..."></textarea><small id="thoughtStatus">Сохраняется автоматически</small>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <button class="anti-button" id="antiButton" type="button">🙈 <span>Не могу начать</span></button>
+  <div class="toast-region" id="toasts" aria-live="polite"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
